@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>GlossaryShop — Premium Stationery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="gl.css">
+
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo" onclick="goHome()">Glossary<span>Shop</span></div>
+  <ul class="nav-links">
+    <li onclick="showPage('home')" class="active" id="nl-home">Home</li>
+    <li onclick="showPage('shop')" id="nl-shop">Shop</li>
+    <li onclick="scrollTo({top:99999,behavior:'smooth'})">About</li>
+    <li onclick="scrollTo({top:99999,behavior:'smooth'})">Contact</li>
+  </ul>
+  <div class="nav-right">
+    <button class="adm-trigger" onclick="openAdmin()">⚙️ Admin</button>
+    <button class="cart-trigger" onclick="showPage('cart')">
+      🛒 Cart <span class="cart-badge" id="cbadge">0</span>
+    </button>
+    <button class="hamburger" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<nav class="mob-menu" id="mobMenu">
+  <ul>
+    <li onclick="showPage('home');toggleMob()">Home</li>
+    <li onclick="showPage('shop');toggleMob()">Shop</li>
+    <li onclick="toggleMob()">About</li>
+    <li onclick="toggleMob()">Contact</li>
+    <li onclick="showPage('cart');toggleMob()">Cart</li>
+  </ul>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">New Collection 2025</div>
+      <h1>Write with <em>intention.</em><br>Live with beauty.</h1>
+      <p class="hero-desc">Premium stationery for students, creatives, and professionals who believe the tools you use shape the work you do.</p>
+      <div class="hero-cta">
+        <button class="btn btn-dark" onclick="showPage('shop')">Explore Collection →</button>
+        <button class="btn btn-outline" onclick="document.getElementById('cats-sec').scrollIntoView({behavior:'smooth'})">Browse Categories</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hcard" style="background:#f5e6d3">
+        <span class="hcard-icon">📒</span><span class="hcard-label">Glossaries</span>
+      </div>
+      <div class="hcard" style="background:#d6e8f5">
+        <span class="hcard-icon">📓</span><span class="hcard-label">Notebooks</span>
+      </div>
+      <div class="hcard" style="background:#ead6f5">
+        <span class="hcard-icon">✒️</span><span class="hcard-label">Pens</span>
+      </div>
+      <div class="hcard" style="background:#f5f0d6">
+        <span class="hcard-icon">🖇️</span><span class="hcard-label">Desk Sets</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="sec">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">Curated Picks</div>
+        <h2 class="sec-title">Featured <em>Products</em></h2>
+        <p class="sec-sub">Handpicked for quality, aesthetics, and the sheer pleasure of using them.</p>
+      </div>
+      <button class="btn btn-outline" onclick="showPage('shop')">View All →</button>
+    </div>
+    <div class="grid" id="feat-grid"></div>
+  </section>
+
+  <!-- Categories -->
+  <section class="sec sec-alt" id="cats-sec">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">Explore</div>
+        <h2 class="sec-title">Shop by <em>Category</em></h2>
+      </div>
+    </div>
+    <div class="cats">
+      <div class="catcard cn rev" onclick="filterShop('notebooks')">
+        <div class="cat-ico">📓</div>
+        <div class="cat-name">Notebooks</div>
+        <div class="cat-cnt">2 products</div>
+      </div>
+      <div class="catcard cg rev" onclick="filterShop('glossaries')">
+        <div class="cat-ico">📒</div>
+        <div class="cat-name">Glossaries</div>
+        <div class="cat-cnt">2 products</div>
+      </div>
+      <div class="catcard cp rev" onclick="filterShop('pens')">
+        <div class="cat-ico">✒️</div>
+        <div class="cat-name">Pens</div>
+        <div class="cat-cnt">2 products</div>
+      </div>
+      <div class="catcard ca rev" onclick="filterShop('accessories')">
+        <div class="cat-ico">🖇️</div>
+        <div class="cat-name">Accessories</div>
+        <div class="cat-cnt">2 products</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner -->
+  <section class="sec sec-dark" style="text-align:center;padding:5rem 5%">
+    <div class="sec-eyebrow light" style="justify-content:center">Our Promise</div>
+    <h2 class="sec-title light" style="margin:0 auto 1rem;max-width:580px">Stationery that <em>inspires</em> you to use it</h2>
+    <p style="color:rgba(250,248,244,.55);max-width:440px;margin:0 auto 2.5rem;line-height:1.85;font-size:.93rem">Every product is tested and chosen because it brings genuine delight. No filler, no compromise.</p>
+    <button class="btn btn-accent" onclick="showPage('shop')">Shop the Collection</button>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="sec sec-alt">
+    <div class="sec-header">
+      <div>
+        <div class="sec-eyebrow">Reviews</div>
+        <h2 class="sec-title">What our <em>customers</em> say</h2>
+      </div>
+    </div>
+    <div class="tesgrid">
+      <div class="tescard rev">
+        <div class="tesstars">★★★★★</div>
+        <p class="testext">"The Aurora Glossary is exactly what I needed for my UPSC prep. Paper quality is exceptional — no bleed-through even with highlighters."</p>
+        <div class="tesauth">
+          <div class="tesavatar" style="background:#f5e6d3">📚</div>
+          <div><div class="tesname">Priya Sharma</div><div class="testitle">UPSC Aspirant, Delhi</div></div>
+        </div>
+      </div>
+      <div class="tescard rev">
+        <div class="tesstars">★★★★★</div>
+        <p class="testext">"Ordered the Marble Desk Set as a gift. She loves it. The packaging felt like unboxing something luxury — worth every rupee."</p>
+        <div class="tesauth">
+          <div class="tesavatar" style="background:#d6e8f5">🎁</div>
+          <div><div class="tesname">Arjun Mehta</div><div class="testitle">Software Engineer, Pune</div></div>
+        </div>
+      </div>
+      <div class="tescard rev">
+        <div class="tesstars">★★★★★</div>
+        <p class="testext">"The Ink & Soul Fountain Pen writes like a dream. Smooth, balanced, looks stunning on my desk. Absolutely worth it."</p>
+        <div class="tesauth">
+          <div class="tesavatar" style="background:#ead6f5">✍️</div>
+          <div><div class="tesname">Meera Nair</div><div class="testitle">Writer & Blogger, Kochi</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">Glossary<span style="color:var(--accent-light)">Shop</span></div>
+        <p style="margin-top:.8rem">Curated stationery for minds that love to write. Every product chosen with care for quality, aesthetics, and the quiet joy of pen on paper.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Shop</h4>
+        <a onclick="filterShop('notebooks')">Notebooks</a>
+        <a onclick="filterShop('glossaries')">Glossaries</a>
+        <a onclick="filterShop('pens')">Pens</a>
+        <a onclick="filterShop('accessories')">Accessories</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a>About Us</a><a>Our Story</a><a>Careers</a><a>Press</a>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <a>Shipping Policy</a><a>Returns</a><a>FAQ</a><a>Contact Us</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 GlossaryShop. All rights reserved.</span>
+      <span>Crafted with ✦ for stationery lovers</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== SHOP PAGE ===== -->
+<div class="page" id="page-shop">
+  <div class="shop-top">
+    <div class="sec-eyebrow">Our Collection</div>
+    <h1>The <em style="font-family:var(--fd);font-style:italic;color:var(--accent)">Shop</em></h1>
+    <div class="shop-controls">
+      <div class="sbar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="s-input" placeholder="Search products…" oninput="shopSearch(this.value)"/>
+      </div>
+      <div class="ftabs">
+        <button class="ftab active" data-cat="all" onclick="shopFilter(this,'all')">All</button>
+        <button class="ftab" data-cat="notebooks" onclick="shopFilter(this,'notebooks')">Notebooks</button>
+        <button class="ftab" data-cat="glossaries" onclick="shopFilter(this,'glossaries')">Glossaries</button>
+        <button class="ftab" data-cat="pens" onclick="shopFilter(this,'pens')">Pens</button>
+        <button class="ftab" data-cat="accessories" onclick="shopFilter(this,'accessories')">Accessories</button>
+      </div>
+    </div>
+    <p class="pcnt">Showing <strong id="pcnt">8</strong> products</p>
+  </div>
+  <section class="sec" style="padding-top:3rem">
+    <div class="grid" id="shop-grid"></div>
+  </section>
+</div>
+
+<!-- ===== PRODUCT DETAIL PAGE ===== -->
+<div class="page" id="page-detail">
+  <div class="detail" id="detail-content"></div>
+</div>
+
+<!-- ===== CART PAGE ===== -->
+<div class="page" id="page-cart">
+  <div class="cart-wrap">
+    <div>
+      <h1 class="cart-h">Your <em>Cart</em></h1>
+      <div id="cart-items"></div>
+      <div class="empty-state" id="empty-state" style="display:none">
+        <div class="empty-ico">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven't added anything yet.</p>
+        <button class="btn btn-dark" onclick="showPage('shop')">Start Shopping →</button>
+      </div>
+      <div class="order-confirm" id="order-confirm">
+        <div style="font-size:3rem">🎉</div>
+        <h3>Order Placed!</h3>
+        <p>Thank you for your purchase. We'll email your confirmation shortly.</p>
+        <button class="btn btn-dark" onclick="showPage('shop')">Continue Shopping</button>
+      </div>
+    </div>
+    <div class="sum" id="sum-box" style="display:none">
+      <h3>Order Summary</h3>
+      <div class="srow"><span>Subtotal</span><span id="s-sub">₹0</span></div>
+      <div class="srow"><span>Shipping</span><span id="s-ship">₹49</span></div>
+      <div class="srow tot"><span>Total</span><span id="s-tot">₹0</span></div>
+      <button class="btn btn-dark" style="width:100%;justify-content:center;margin-top:1.4rem" id="checkout-btn" onclick="checkout()">Place Order</button>
+      <p style="font-size:.73rem;color:var(--ink-muted);text-align:center;margin-top:.9rem">Free shipping on orders above ₹500</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== ADMIN MODAL ===== -->
+<div class="adm-overlay" id="adm-overlay" onclick="closeAdminIfOutside(event)">
+  <div class="adm-modal" id="adm-modal">
+    <div class="adm-head">
+      <h2>🛠️ Admin Panel</h2>
+      <button class="adm-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="adm-body">
+
+      <!-- Product List -->
+      <p style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:.9rem">All Products</p>
+      <div class="adm-list" id="adm-list"></div>
+
+      <div class="adm-divider"></div>
+
+      <!-- Add / Edit Form -->
+      <p class="adm-form-title" id="form-title">➕ Add New Product</p>
+      <input type="hidden" id="edit-id" value=""/>
+
+      <div class="frow">
+        <div class="fgroup">
+          <label>Product Name *</label>
+          <input type="text" id="f-name" placeholder="e.g. Pastel Journal"/>
+        </div>
+        <div class="fgroup">
+          <label>Price (₹) *</label>
+          <input type="number" id="f-price" placeholder="e.g. 299" min="1"/>
+        </div>
+      </div>
+
+      <div class="frow">
+        <div class="fgroup">
+          <label>Category *</label>
+          <select id="f-cat">
+            <option value="">Select category</option>
+            <option value="notebooks">Notebooks</option>
+            <option value="glossaries">Glossaries</option>
+            <option value="pens">Pens</option>
+            <option value="accessories">Accessories</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label>Badge (optional)</label>
+          <select id="f-badge">
+            <option value="">None</option>
+            <option value="New">New</option>
+            <option value="Bestseller">Bestseller</option>
+            <option value="Trending">Trending</option>
+            <option value="Premium">Premium</option>
+            <option value="Limited">Limited</option>
+            <option value="Exclusive">Exclusive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="frow full">
+        <div class="fgroup">
+          <label>Description *</label>
+          <textarea id="f-desc" placeholder="Write a short product description…"></textarea>
+        </div>
+      </div>
+
+      <div class="fgroup" style="margin-bottom:12px">
+        <label>Emoji / Icon</label>
+        <div class="emoji-pick" id="emoji-pick">
+          <div class="epick sel" data-e="📒" onclick="pickEmoji(this)">📒</div>
+          <div class="epick" data-e="📓" onclick="pickEmoji(this)">📓</div>
+          <div class="epick" data-e="✒️" onclick="pickEmoji(this)">✒️</div>
+          <div class="epick" data-e="🖋️" onclick="pickEmoji(this)">🖋️</div>
+          <div class="epick" data-e="📅" onclick="pickEmoji(this)">📅</div>
+          <div class="epick" data-e="📌" onclick="pickEmoji(this)">📌</div>
+          <div class="epick" data-e="🖇️" onclick="pickEmoji(this)">🖇️</div>
+          <div class="epick" data-e="📐" onclick="pickEmoji(this)">📐</div>
+          <div class="epick" data-e="🗒️" onclick="pickEmoji(this)">🗒️</div>
+          <div class="epick" data-e="📦" onclick="pickEmoji(this)">📦</div>
+        </div>
+      </div>
+
+      <div class="fgroup" style="margin-bottom:14px">
+        <label>Card Color</label>
+        <div class="color-pick" id="color-pick">
+          <div class="cpick sel" data-c="#f5e6d3" style="background:#f5e6d3" onclick="pickColor(this)"></div>
+          <div class="cpick" data-c="#d6e8f5" style="background:#d6e8f5" onclick="pickColor(this)"></div>
+          <div class="cpick" data-c="#ead6f5" style="background:#ead6f5" onclick="pickColor(this)"></div>
+          <div class="cpick" data-c="#f5d6e8" style="background:#f5d6e8" onclick="pickColor(this)"></div>
+          <div class="cpick" data-c="#d6f5e8" style="background:#d6f5e8" onclick="pickColor(this)"></div>
+          <div class="cpick" data-c="#f5f0d6" style="background:#f5f0d6" onclick="pickColor(this)"></div>
+          <div class="cpick" data-c="#d6eaf5" style="background:#d6eaf5" onclick="pickColor(this)"></div>
+          <div class="cpick" data-c="#f5d6d6" style="background:#f5d6d6" onclick="pickColor(this)"></div>
+        </div>
+      </div>
+
+      <div class="adm-form-actions">
+        <button class="btn btn-dark" style="flex:1;justify-content:center" onclick="saveProduct()">💾 Save Product</button>
+        <button class="btn btn-outline" onclick="resetForm()">Clear</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+<script src="gl.js"></script>
+
+
+</body>
+</html>
